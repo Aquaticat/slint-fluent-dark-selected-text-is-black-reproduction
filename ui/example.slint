@@ -1,0 +1,12 @@
+import { LineEdit, Palette } from "std-widgets.slint";
+
+export component Example inherits Window {
+    width: 300px;
+    height: 60px;
+    init => {
+        Palette.color-scheme = ColorScheme.dark;
+        line.focus();
+        line.select-all();
+    }
+    line := LineEdit { text: "Selected text"; }
+}

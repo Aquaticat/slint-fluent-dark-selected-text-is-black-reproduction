@@ -1,0 +1,26 @@
+# A red job means the bug reproduced: only the step whose name starts with "Expected" fails.
+name: reproduce
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install a font
+        run: sudo apt-get install --yes fonts-dejavu-core fontconfig
+
+      - name: Build with the pinned versions
+        run: cargo build --locked --release
+
+      - name: Expected, the selected text is white
+        run: cargo run --locked --release
