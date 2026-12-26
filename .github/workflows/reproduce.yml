@@ -16,8 +16,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install a font
-        run: sudo apt-get install --yes fonts-dejavu-core fontconfig
+      - name: Install a font and the font library Slint builds against
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes fonts-dejavu-core libfontconfig-dev
 
       - name: Build with the pinned versions
         run: cargo build --locked --release
